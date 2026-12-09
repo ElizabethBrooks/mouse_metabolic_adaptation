@@ -14,7 +14,8 @@
 #Submitted batch job 23722663
 #Submitted batch job 33265748
 #Submitted batch job 33293673
-#Submitted batch job
+#Submitted batch job 33379189
+# Usage Ex: sbatch fastqc_ATAC.sh raw
 
 # Required modules for servers
 module load fastqc
@@ -23,7 +24,8 @@ module load fastqc
 inputsType=$1
 
 # Retrieve paired reads absolute path for alignment
-readPath=$(grep "ATACReads:" ../"inputData/inputPaths.txt" | tr -d " " | sed "s/ATACReads://g")
+#readPath=$(grep "ATACReadsTrimmedDesertMetabolic:" ../"inputData/inputPaths.txt" | tr -d " " | sed "s/ATACReadsTrimmedDesertMetabolic://g")
+readPath=$(grep "ATACReadsRawAdmeraMetabolic:" ../"inputData/inputPaths.txt" | tr -d " " | sed "s/ATACReadsRawAdmeraMetabolic://g")
 # Retrieve analysis outputs absolute path
 outputsPath=$(grep "outputs:" ../"inputData/inputPaths.txt" | tr -d " " | sed "s/outputs://g")
 
@@ -39,12 +41,12 @@ elif [[ $inputsType == "raw" ]]; then
 fi
 
 # Make a new directory for analysis
-#mkdir $qcOut
+mkdir $qcOut
 # Check if the folder already exists
-#if [ $? -ne 0 ]; then
-#	echo "The $qcOut directory already exsists... please remove before proceeding."
-#	exit 1
-#fi
+if [ $? -ne 0 ]; then
+	echo "The $qcOut directory already exsists... please remove before proceeding."
+	exit 1
+fi
 # Move to the new directory
 cd $qcOut
 
@@ -55,7 +57,7 @@ versionFile=$qcOut"/software_version_summary.txt"
 fastqc -version > $versionFile
 
 # perform QC
-#fastqc $readPath"/"*".f"*"q.gz" -o $qcOut
+fastqc $readPath"/"*".f"*"q.gz" -o $qcOut
 
 # run multiqc
 multiqc $qcOut -o $qcOut -n "multiqc_paired"

@@ -45,9 +45,9 @@ for f1 in $inputsPath"/"*/; do
 	curSampleNoPath=$(basename "$f1")
 	# status message
 	echo "Sample $curSampleNoPath is being processed..."
-	# remove blacklist regions
+	# remove blacklist regions and name sort
 	bedtools intersect -abam "$outputFolder"/"$curSampleNoPath"/noDups.bam -b $blacklistPath -v > "$outputFolder"/"$curSampleNoPath"/noBlacklist.bam
-	samtools sort -@ 8 -o "$outputFolder"/"$curSampleNoPath"/sorted.bam -T /tmp/"$curSampleNoPath".sorted.bam "$outputFolder"/"$curSampleNoPath"/noBlacklist.bam
+	samtools sort -@ 8 -n -o "$outputFolder"/"$curSampleNoPath"/sorted.bam -T /tmp/"$curSampleNoPath".sorted.bam "$outputFolder"/"$curSampleNoPath"/noBlacklist.bam
 	samtools index -@ 8 "$outputFolder"/"$curSampleNoPath"/sorted.bam
 	# clean up
 	rm "$outputFolder"/"$curSampleNoPath"/noBlacklist.bam

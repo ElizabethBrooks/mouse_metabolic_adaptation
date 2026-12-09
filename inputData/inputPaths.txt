@@ -1,6 +1,8 @@
 species: M_musculus
 pairedReads: /kuhpc/scratch/mack/e959b751/data/metAdapProject/rawData
-ATACReads: /kuhpc/scratch/mack/e959b751/data/atac_seq_desertmetabolism_4_7_26_inhouse
+ATACReadsTrimmedDesertMetabolic: /kuhpc/scratch/mack/e959b751/data/atac_seq_desertmetabolism_4_7_26_inhouse
+ATACReadsTrimmedAdmeraMetabolic: /kuhpc/work/mack/k409m059/atac_seq_admeraprep_skeletalproj_trimmed
+ATACReadsRawAdmeraMetabolic: /kuhpc/work/mack/k409m059/atac_seq_admeraprep_skeletalproj_raw
 adapter: /scratch/mack/e959b751/data/adapters/TruSeq3-PE.fa
 ATACAdapter: /scratch/mack/e959b751/data/adapters/NexteraPE-PE_TruSeq3-PE.fa
 genomeReference: /kuhpc/scratch/mack/e959b751/data/genome/Mus_musculus.GRCm39.dna.toplevel.fa

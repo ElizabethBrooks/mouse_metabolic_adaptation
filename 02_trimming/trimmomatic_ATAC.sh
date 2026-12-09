@@ -15,7 +15,8 @@
 module load trimmomatic
 
 # Retrieve paired reads absolute path for alignment
-readPath=$(grep "ATACReads:" ../"inputData/inputPaths.txt" | tr -d " " | sed "s/ATACReads://g")
+#readPath=$(grep "ATACReadsTrimmedDesertMetabolic:" ../"inputData/inputPaths.txt" | tr -d " " | sed "s/ATACReadsTrimmedDesertMetabolic://g")
+readPath=$(grep "ATACReadsRawAdmeraMetabolic:" ../"inputData/inputPaths.txt" | tr -d " " | sed "s/ATACReadsRawAdmeraMetabolic://g")
 # Retrieve adapter absolute path for alignment
 adapterPath=$(grep "ATACAdapter:" ../"inputData/inputPaths.txt" | tr -d " " | sed "s/ATACAdapter://g")
 # Retrieve analysis outputs absolute path
