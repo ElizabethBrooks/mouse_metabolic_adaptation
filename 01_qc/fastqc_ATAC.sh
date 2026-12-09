@@ -16,6 +16,7 @@
 #Submitted batch job 33293673
 #Submitted batch job 33379189
 # Usage Ex: sbatch fastqc_ATAC.sh raw
+#Submitted batch job 33965268
 
 # Required modules for servers
 module load fastqc
